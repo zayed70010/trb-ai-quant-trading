@@ -66,7 +66,7 @@ def load_labeled_data() -> pd.DataFrame:
     )
 
     labeled = labeled.sort_values("timestamp").reset_index(drop=True)
-    labeled["bar_index"] = labeled.index.astype(int)
+    labeled["bar_index"] = labeled["entry_bar_index"].astype(int)
     labeled["label_exit_index"] = labeled["label_exit_index"].astype(int)
     labeled["exit_bars"] = labeled["label_exit_index"] - labeled["bar_index"]
 

@@ -147,7 +147,7 @@ def evaluate_rule(
     expectancy = trades["pnl_pct"].mean()
     final_return = trades["equity"].iloc[-1] - 1
     max_drawdown = calculate_max_drawdown(trades["equity"])
-    avg_exit_bars = trades["label_exit_index"].sub(trades["bar_index"]).mean()
+    avg_exit_bars = trades["label_exit_bars"].mean()
 
     score = 0.0
     score += profit_factor * 4.0
@@ -208,7 +208,7 @@ def run_rule_robustness_test() -> None:
                 )
 
                 labeled = labeled.sort_values("timestamp").reset_index(drop=True)
-                labeled["bar_index"] = labeled.index.astype(int)
+                labeled["bar_index"] = labeled["entry_bar_index"].astype(int)
                 labeled["label_exit_index"] = labeled["label_exit_index"].astype(int)
 
                 rule_masks = build_rule_masks(labeled)

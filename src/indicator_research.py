@@ -55,7 +55,7 @@ def prepare_research_dataset() -> pd.DataFrame:
         horizon=RESEARCH_HORIZON,
     )
 
-    labeled["bar_index"] = labeled.index.astype(int)
+    labeled["bar_index"] = labeled["entry_bar_index"].astype(int)
     labeled["label_exit_index"] = labeled["label_exit_index"].astype(int)
     labeled["exit_bars"] = labeled["label_exit_index"] - labeled["bar_index"]
 
