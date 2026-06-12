@@ -1,0 +1,33 @@
+Best Optuna Trial
+=================
+
+Best score: 5.904826305884209
+
+Best params:
+take_profit_pct: 0.037500000000000006
+stop_loss_pct: 0.01
+horizon_candles: 48
+probability_threshold: 0.5062000452569194
+n_estimators: 250
+learning_rate: 0.021002459926407896
+num_leaves: 50
+max_depth: -1
+subsample: 0.9981597039169638
+colsample_bytree: 0.7509037574733484
+min_child_samples: 58
+reg_alpha: 0.22954254820704956
+reg_lambda: 0.6485039115011482
+
+Validation metrics:
+validation_trades: 8
+validation_win_rate: 0.5
+validation_profit_factor: 3.166666666666667
+validation_max_drawdown: -0.02267003999999983
+validation_final_return: 0.1007510776473679
+
+Test metrics:
+test_trades: 53
+test_win_rate: 0.1509433962264151
+test_profit_factor: 0.5629629629629631
+test_max_drawdown: -0.28725259608045794
+test_final_return: -0.20724194177363753
