@@ -1,50 +1,36 @@
-# TRB AI Quant Trading System
+# TRB AI Quant Trading Research System
 
 ## Project Overview
 
-This project is a research-based AI Quant Trading System focused on the cryptocurrency pair:
+This project is a modular AI and quantitative trading research system currently focused on:
 
 ```text
 TRB/USDT
 ```
 
-The goal is not to predict the final future price directly. Instead, the model predicts the probability that a specific trade setup will succeed.
+The project started as a LightGBM machine learning model that predicts whether a trade will reach its take-profit level before its stop-loss level.
 
-The main prediction question is:
-
-```text
-After the current candle closes, will TRB/USDT reach the take-profit level before hitting the stop-loss level within a fixed number of future candles?
-```
-
-This transforms the trading problem into a binary classification problem.
-
-Example:
+It has now expanded into a broader crypto strategy research environment that can:
 
 ```text
-Entry: close price of the current candle
-Take Profit: +3%
-Stop Loss: -1.5%
-Horizon: 48 candles
-Timeframe: 1h
+Collect historical market data
+Build technical and market-context features
+Create trade labels
+Train machine learning models
+Backtest model predictions
+Research rule-based strategies
+Test technical indicator combinations
+Test TP / SL / Horizon combinations
+Evaluate trading costs
+Prevent overlapping positions
+Validate strategies across different years
+Test realistic next-candle execution
+Generate detailed performance reports
 ```
 
-If the price reaches the take-profit level before the stop-loss level:
+The project is still a research system.
 
-```text
-label = 1
-```
-
-If the price reaches the stop-loss level before the take-profit level:
-
-```text
-label = 0
-```
-
-If both TP and SL are hit in the same candle, the conservative assumption is used:
-
-```text
-label = 0
-```
+It is not yet a production-ready or live trading bot.
 
 ---
 
@@ -52,142 +38,201 @@ label = 0
 
 This project is for research and educational purposes only.
 
-It is not financial advice and must not be used for real-money trading without further validation, paper trading, risk management, and live forward testing.
+It is not financial advice.
 
-The current model is still in the research stage and is not production-ready.
+The historical results in this repository do not guarantee future profitability.
 
----
-
-## Current Project Status
-
-The project currently supports:
-
-```text
-Historical data collection
-Feature engineering
-Trade labeling
-LightGBM model training
-Backtesting
-Threshold optimization
-Parameter sweep
-Trading cost simulation
-Trade analysis
-Equity curve generation
-```
-
-The project is currently in:
-
-```text
-Research MVP stage
-```
-
-It is not yet a live trading bot.
+The system must complete additional validation, execution stress testing, paper trading, risk management, and live forward testing before any real-money use is considered.
 
 ---
 
-## Current Target Asset
+# Full Project Vision
 
-The main trading asset is:
+The final objective is not to build a bot based on one indicator, one rule, one coin, or one machine learning model.
+
+The long-term objective is to build a complete crypto research and trading system that can:
+
+```text
+Study historical charts
+Test technical indicators
+Test complete trading strategies
+Test chart structures and market patterns
+Test multiple coins
+Test multiple timeframes
+Test multiple market conditions
+Compare all strategy results
+Reject unstable strategies
+Gradually combine only validated strategies
+Use machine learning to rank the best opportunities
+Manage positions using BUY / HOLD / SELL
+```
+
+The system should eventually study each strategy separately before integrating it with other strategies.
+
+The development process should follow this logic:
+
+```text
+Create strategy
+→ Backtest strategy
+→ Include fees and slippage
+→ Run robustness tests
+→ Run execution stress tests
+→ Run time-based validation
+→ Run paper trading
+→ Keep or reject the strategy
+→ Combine validated strategies gradually
+```
+
+---
+
+## Main Performance Objective
+
+The first objective is to achieve the highest realistic and stable success rate possible.
+
+The project should not select a strategy only because it has a high historical win rate.
+
+A strategy must also have:
+
+```text
+Positive expectancy
+Profit Factor above 1
+Acceptable drawdown
+Enough trades
+Stable yearly performance
+Robustness across nearby settings
+Realistic execution assumptions
+Good performance on unseen future data
+```
+
+The preferred future target is to discover high-confidence strategies that may achieve a success rate around:
+
+```text
+70% to 90%
+```
+
+However, the project does not assume that 90% is always possible.
+
+The system should search for the highest stable win rate supported by real evidence, without manipulating the rules or reducing the number of trades until the result becomes misleading.
+
+---
+
+## Desired Future Trade Frequency
+
+The long-term desired trade frequency is approximately:
+
+```text
+One qualified trade every 1 to 3 days
+```
+
+This target should not be reached by weakening a strong strategy.
+
+It should be reached by combining:
+
+```text
+Multiple validated strategies
+Multiple crypto assets
+Multiple timeframes
+Different market regimes
+```
+
+For example, one strict strategy may only produce a few trades per year on TRB.
+
+However, the combination of several validated strategies across BTC, ETH, SOL, TRB, and other liquid assets may produce qualified opportunities more frequently.
+
+The final principle is:
+
+```text
+Do not sacrifice trade quality only to increase trade frequency.
+Increase frequency through diversification.
+```
+
+---
+
+# Current Development Status
+
+The project currently contains two main research components:
+
+```text
+1. Machine Learning Trading Pipeline
+2. Rule-Based Strategy Research Pipeline
+```
+
+The current development stage is:
+
+```text
+Advanced Research MVP
+```
+
+The project is not yet:
+
+```text
+A live trading bot
+A Telegram signal bot
+A TradingView strategy
+An exchange execution system
+A production portfolio manager
+```
+
+---
+
+# Current Market Data
+
+## Main Traded Asset
 
 ```text
 TRB/USDT
 ```
 
-The following assets are used only as market context features:
+## Market Context Assets
 
 ```text
 BTC/USDT
 ETH/USDT
 ```
 
-BTC and ETH are not traded by the current version. They are used to help the model understand broader market movement.
+BTC and ETH are currently used as contextual features.
 
----
+They are not traded by the current version.
 
 ## Current Timeframe
 
-The current timeframe is:
-
 ```text
-1h
+1 hour
 ```
 
-This means every candle represents one hour.
-
-For example:
+## Current Processed Dataset
 
 ```text
-HORIZON_CANDLES = 48
-```
-
-means the model checks whether TP or SL is reached within the next 48 hours.
-
----
-
-## Current Best Candidate Setup
-
-After running parameter sweep with trading costs included, the best candidate setup found so far is:
-
-```text
-Take Profit: +3%
-Stop Loss: -1.5%
-Horizon: 48 candles
-Threshold: 0.503621
-Timeframe: 1h
-```
-
-This setup means:
-
-```text
-After a 1h candle closes, if the model probability is greater than or equal to 0.503621, a BUY signal is generated.
-The trade target is +3%.
-The stop loss is -1.5%.
-The maximum holding window is 48 hours.
-```
-
-In the cost-adjusted parameter sweep, this setup produced approximately:
-
-```text
-Test Trades: 100
-Test Win Rate: 41%
-Test Profit Factor: 1.212
-Test Max Drawdown: -23.85%
-Test Final Return: +19.78%
-```
-
-However, this result is not enough to consider the system production-ready because:
-
-```text
-The number of trades is relatively small.
-The validation result was weaker than the test result.
-The strategy may be overfit to a specific market regime.
-More walk-forward testing is required.
+Rows: 50,489
+Start: 2020-09-06 14:00:00
+End: 2026-06-12 02:00:00
+Features: 84
 ```
 
 ---
 
-## Trading Cost Assumptions
+# Trading Cost Assumptions
 
-The project currently uses the following cost assumptions:
+The current default assumptions are:
 
 ```python
 FEE_RATE_PER_SIDE = 0.0005
 SLIPPAGE_PER_SIDE = 0.0002
 ```
 
-This means:
+This represents:
 
 ```text
 Fee per side: 0.05%
 Slippage per side: 0.02%
-Round-trip cost: 0.14%
+Estimated round-trip cost: 0.14%
 ```
 
-Round-trip cost means entry cost plus exit cost.
+Round-trip cost includes entry and exit.
 
 ---
 
-## Project Structure
+# Current Project Structure
 
 ```text
 trading/
@@ -209,10 +254,17 @@ trading/
 │   ├── train_model.py
 │   ├── backtest.py
 │   ├── evaluate.py
+│   ├── analyze_trades.py
 │   ├── threshold_optimizer.py
 │   ├── threshold_validator.py
 │   ├── parameter_sweep.py
-│   └── analyze_trades.py
+│   ├── optuna_optimizer.py
+│   ├── indicator_research.py
+│   ├── target_matrix_research.py
+│   ├── base_filter_research.py
+│   ├── rule_time_report.py
+│   ├── rule_robustness_test.py
+│   └── walk_forward_rule_test.py
 │
 ├── main.py
 ├── requirements.txt
@@ -222,48 +274,31 @@ trading/
 
 ---
 
-## File Descriptions
+# Core File Descriptions
 
-### `src/config.py`
+## `src/config.py`
 
-Contains all project settings:
+Contains the main project configuration:
 
 ```text
 Symbols
 Timeframe
 Start date
-TP / SL / horizon
+TP / SL / Horizon
 Probability threshold
 Trading costs
-File paths
-```
-
-Important variables:
-
-```python
-SYMBOL = "TRB/USDT"
-BTC_SYMBOL = "BTC/USDT"
-ETH_SYMBOL = "ETH/USDT"
-
-TIMEFRAME = "1h"
-START_DATE = "2020-01-01T00:00:00Z"
-
-TAKE_PROFIT_PCT = 0.03
-STOP_LOSS_PCT = 0.015
-HORIZON_CANDLES = 48
-PROBABILITY_THRESHOLD = 0.503621
-
-FEE_RATE_PER_SIDE = 0.0005
-SLIPPAGE_PER_SIDE = 0.0002
+Data paths
+Model paths
+Report paths
 ```
 
 ---
 
-### `src/data_collector.py`
+## `src/data_collector.py`
 
-Downloads OHLCV historical data from Binance using `ccxt`.
+Downloads historical OHLCV data using `ccxt`.
 
-It downloads data for:
+Current assets:
 
 ```text
 TRB/USDT
@@ -271,29 +306,27 @@ BTC/USDT
 ETH/USDT
 ```
 
-The data is saved to:
+The raw data is saved inside:
 
 ```text
-data/raw/trb_1h.csv
-data/raw/btc_1h.csv
-data/raw/eth_1h.csv
+data/raw/
 ```
-
-The system currently downloads data from the configured `START_DATE` until the latest available candle.
 
 ---
 
-### `src/feature_engineering.py`
+## `src/feature_engineering.py`
 
-Builds features from raw OHLCV data.
+Builds the processed market features.
 
-Feature categories include:
+Current feature groups include:
 
 ```text
 Price returns
 Log returns
+Candle ranges
+Volume moving averages
 Volume ratios
-Volume z-score
+Volume Z-Score
 Volatility
 ATR
 RSI
@@ -307,141 +340,148 @@ CCI
 MFI
 OBV
 ROC
-Distance from rolling highs and lows
+Distance from rolling highs
+Distance from rolling lows
+Near-high and near-low flags
 Liquidity sweep features
 Breakout and breakdown features
-BTC and ETH market context
-Correlation with BTC and ETH
-Relative performance versus BTC and ETH
+BTC context
+ETH context
+BTC and ETH correlations
+Relative performance against BTC and ETH
 ```
 
-The output file is saved as:
+The output is saved to:
 
 ```text
 data/processed/features.csv
 ```
 
----
+### Latest Feature Engineering Improvements
 
-### `src/labeling.py`
-
-Creates the binary trade labels.
-
-For each candle, the system checks future candles and determines whether TP or SL is hit first.
-
-If TP is hit first:
+The feature engineering pipeline was updated to:
 
 ```text
-label = 1
+Sort market data chronologically
+Remove duplicated timestamps
+Validate required OHLCV columns
+Prevent disordered rolling calculations
+Replace infinite values
+Drop invalid rows
+Rebuild the final processed dataset safely
 ```
 
-If SL is hit first:
+The reviewed current features do not show an obvious future-data leak.
+
+Important strategy features such as:
 
 ```text
-label = 0
+MACD
+MFI
+Bollinger Bands
+Volume Z-Score
+Liquidity Sweep Low
 ```
 
-If both are hit in the same candle:
-
-```text
-label = 0
-```
-
-The output file is saved as:
-
-```text
-data/processed/labeled_dataset.csv
-```
+use only current and historical candle information.
 
 ---
 
-### `src/train_model.py`
+## `src/labeling.py`
+
+Creates trade labels by checking whether TP or SL is reached first.
+
+Current label logic:
+
+```text
+TP first → label = 1
+SL first → label = 0
+TP and SL in the same candle → conservative loss
+No barrier within Horizon → excluded from current ML classification dataset
+```
+
+### Important Indexing Fix
+
+A previous version mixed:
+
+```text
+Original candle indexes
+and
+new row indexes after dropping unlabeled rows
+```
+
+This could produce inaccurate calculations for:
+
+```text
+Trade overlap
+Exit position
+Holding duration
+Average exit bars
+Strategy reports
+```
+
+The labeling system now stores:
+
+```text
+entry_bar_index
+label_exit_index
+label_exit_bars
+label_exit_reason
+```
+
+These values use the original candle positions.
+
+The research scripts were also updated to use these corrected values.
+
+---
+
+## `src/train_model.py`
 
 Trains a LightGBM binary classification model.
 
-The data is split chronologically into:
+The dataset is divided chronologically into:
 
 ```text
-Train
+Training
 Validation
-Test
+Testing
 ```
 
-No random shuffle is used, because this is time-series trading data.
+No random shuffle is used because this is time-series data.
 
-The model is saved to:
-
-```text
-models/lightgbm_trb_model.pkl
-```
-
-The predictions are saved to:
-
-```text
-data/processed/validation_predictions.csv
-data/processed/test_predictions.csv
-```
-
-Current model:
-
-```text
-LightGBM Classifier
-```
-
-Reason for using LightGBM:
-
-```text
-Fast training
-Works well with tabular features
-Easy to update
-Better practical starting point than LSTM or Transformer for this dataset
-```
+The model predicts the probability that TP will be reached before SL.
 
 ---
 
-### `src/backtest.py`
+## `src/backtest.py`
 
-Runs a backtest on the test predictions.
+Runs a backtest using the machine learning predictions.
 
-A trade is opened when:
-
-```text
-probability >= PROBABILITY_THRESHOLD
-```
-
-It calculates:
+It currently calculates:
 
 ```text
 Entry
-Take profit
-Stop loss
+TP
+SL
 Gross PnL
-Trading costs
+Trading fees
+Slippage
 Net PnL
-Equity curve
+Equity
 Cumulative return
 ```
 
-The trades report is saved to:
+The historical ML backtest report is saved to:
 
 ```text
 reports/backtest_trades.csv
 ```
 
-Trading costs are included:
-
-```text
-Fees
-Slippage
-```
-
 ---
 
-### `src/evaluate.py`
+## `src/evaluate.py`
 
-Evaluates the generated trades.
-
-Metrics include:
+Calculates:
 
 ```text
 Total trades
@@ -450,142 +490,1076 @@ Losses
 Win rate
 Average win
 Average loss
-Profit factor
+Profit Factor
 Expectancy
 Maximum drawdown
-Sharpe ratio approximation
-Max win streak
-Max loss streak
-Last 50 win rate
-Last 200 win rate
+Sharpe approximation
+Maximum win streak
+Maximum loss streak
+Recent win rate
 Final return
 ```
 
 ---
 
-### `src/threshold_optimizer.py`
+## `src/indicator_research.py`
 
-Tests different probability thresholds on the test predictions.
-
-This file was useful in early testing, but it can overfit because it selects the best threshold directly from the test data.
-
-It should be used only for exploration.
-
----
-
-### `src/threshold_validator.py`
-
-A more reliable threshold validation approach.
-
-It:
+Tests:
 
 ```text
-1. Finds the best threshold on validation data.
-2. Applies the selected threshold to test data.
-3. Reports whether the selected threshold generalizes.
+Individual technical conditions
+Two-condition combinations
+No-overlap trade simulation
+Indicator performance after costs
 ```
 
-This is better than choosing the best threshold directly on test data.
+The first major conclusion was that individual indicators were not enough.
+
+The strongest early idea appeared when combining:
+
+```text
+Bullish MACD
+with
+Liquidity Sweep Low
+```
 
 ---
 
-### `src/parameter_sweep.py`
+## `src/target_matrix_research.py`
 
-Runs multiple experiments across different trade setups.
-
-It tests combinations of:
+Tests different combinations of:
 
 ```text
 Take Profit
 Stop Loss
 Horizon
-Threshold
 ```
 
-Current sweep values:
+The purpose is to understand which trade target structure is suitable for TRB volatility.
 
-```python
-tp_values = [0.01, 0.015, 0.02, 0.03]
-sl_values = [0.005, 0.0075, 0.01, 0.015]
-horizon_values = [12, 24, 48]
-```
+Very tight stop losses performed poorly.
 
-The sweep trains a new model for each TP/SL/Horizon setup.
-
-It selects the best threshold on validation data, then evaluates the selected threshold on test data.
-
-The current version includes:
+The main rule-research setup became:
 
 ```text
-Fees
-Slippage
-Net PnL
-```
-
-The output file is saved to:
-
-```text
-reports/parameter_sweep_results_with_costs.csv
+TP: 1.00%
+SL: 1.50%
+Horizon: 72 candles
 ```
 
 ---
 
-### `src/analyze_trades.py`
+## `src/base_filter_research.py`
 
-Analyzes the final backtest trades.
-
-It produces:
+Tests additional filters around the main strategy idea:
 
 ```text
-Trade summary
-Recent trades performance
+Bullish MACD
++
+Liquidity Sweep Low
+```
+
+Additional filters include:
+
+```text
+MFI
+Bollinger position
+ADX
+Volume Z-Score
+BTC direction
+ETH direction
+Relative performance
+Trend filters
+Avoid filters
+```
+
+This research discovered the three current rule candidates.
+
+---
+
+## `src/rule_time_report.py`
+
+Checks whether the strategy results are concentrated in one short period.
+
+The current rules generated trades across multiple years between:
+
+```text
+2020 and 2026
+```
+
+This is better than finding all winning trades in one isolated market period.
+
+However, the number of trades remains small.
+
+---
+
+## `src/rule_robustness_test.py`
+
+Tests whether each rule remains profitable across nearby trade settings.
+
+Test matrix:
+
+```text
+TP:
+0.8%
+1.0%
+1.2%
+
+SL:
+1.2%
+1.5%
+1.8%
+
+Horizon:
+48
+72
+96
+```
+
+Each rule was tested on:
+
+```text
+27 parameter combinations
+```
+
+Corrected stability results:
+
+```text
+strict_macd_sweep_mfi_bb:
+Profitable setups: 27 / 27
+Average win rate: 87.22%
+Average Profit Factor: 3.850
+Average final return: 11.52%
+Average trades: 20
+
+balanced_macd_sweep_mfi:
+Profitable setups: 27 / 27
+Average win rate: 73.48%
+Average Profit Factor: 1.485
+Average final return: 6.44%
+Average trades: 31
+
+volume_safe_macd_sweep_bb:
+Profitable setups: 27 / 27
+Average win rate: 73.12%
+Average Profit Factor: 1.458
+Average final return: 6.19%
+Average trades: 31
+```
+
+The result suggests that the rules are not dependent on only one exact TP / SL / Horizon combination.
+
+---
+
+## `src/walk_forward_rule_test.py`
+
+Adds a more realistic time-based rule evaluation.
+
+Current execution logic:
+
+```text
+The signal is confirmed at candle close
+Entry occurs at the next candle open
+TP and SL are checked from the entry candle
+Fees and slippage are included
+Overlapping positions are prevented
+Timeout exits are included
+TP and SL in the same candle are treated as a loss
+```
+
+Fixed test settings:
+
+```text
+TP: 1.00%
+SL: 1.50%
+Horizon: 72
+Round-trip cost: 0.14%
+```
+
+---
+
+# Historical Machine Learning Baseline
+
+The earlier machine learning research found the following candidate:
+
+```text
+TP: 3.00%
+SL: 1.50%
+Horizon: 48
+Probability threshold: 0.503621
+```
+
+Historical test result:
+
+```text
+Trades: 100
+Win Rate: 41.00%
+Profit Factor: 1.212
+Final Return: +19.78%
+Max Drawdown: -23.85%
+```
+
+This result remains useful as a historical ML baseline.
+
+However, it is not currently considered the final strategy because:
+
+```text
+The model AUC was close to random
+Validation was weaker than testing
+Drawdown was high
+The threshold may depend on a particular market regime
+The model requires stronger walk-forward validation
+```
+
+The rule-based research was added to discover stronger and more explainable entry conditions before returning to ML integration.
+
+---
+
+# Current Rule-Based Strategy Research
+
+## Strategy Concept
+
+The current strategy family focuses on short-term reversals after a liquidity sweep.
+
+General idea:
+
+```text
+The price moves below a recent low
+Liquidity is swept below the market
+The candle recovers
+Bullish momentum begins to appear
+The strategy enters for a short-term rebound
+```
+
+In simple form:
+
+```text
+Liquidity Sweep Low
++ Bullish Momentum
++ Oversold or low-price context
+= Potential short-term rebound
+```
+
+---
+
+## Rule 1: Strict High-Confidence Rule
+
+Rule name:
+
+```text
+strict_macd_sweep_mfi_bb
+```
+
+Conditions:
+
+```text
+MACD > MACD Signal
+AND liquidity_sweep_low_20 = 1
+AND MFI < 40
+AND BB Position < 0.35
+```
+
+Time-separated result for 2023–2026:
+
+```text
+Trades: 16
+Wins: 14
+Losses: 2
+Win Rate: 87.50%
+Profit Factor: 3.671
+Expectancy per trade: +0.55%
+Final Return: +9.07%
+Max Drawdown: -1.64%
+Average holding period: 2.81 candles
+Timeout exits: 0
+```
+
+Interpretation:
+
+```text
+Highest quality
+Lowest number of trades
+Possible high-confidence signal
+Not enough trades to treat 87.50% as guaranteed
+```
+
+---
+
+## Rule 2: Volume-Safe Rule
+
+Rule name:
+
+```text
+volume_safe_macd_sweep_bb
+```
+
+Conditions:
+
+```text
+MACD > MACD Signal
+AND liquidity_sweep_low_20 = 1
+AND BB Position < 0.35
+AND volume_zscore_50 <= 1.0
+```
+
+Time-separated result for 2023–2026:
+
+```text
+Trades: 23
+Wins: 18
+Losses: 5
+Win Rate: 78.26%
+Profit Factor: 1.888
+Expectancy per trade: +0.32%
+Final Return: +7.41%
+Max Drawdown: -3.25%
+Average holding period: 2.13 candles
+Timeout exits: 0
+```
+
+Interpretation:
+
+```text
+Best current practical candidate
+More trades than the strict rule
+Lower drawdown than the balanced rule
+Avoids abnormal volume conditions
+```
+
+---
+
+## Rule 3: Balanced Rule
+
+Rule name:
+
+```text
+balanced_macd_sweep_mfi
+```
+
+Conditions:
+
+```text
+MACD > MACD Signal
+AND liquidity_sweep_low_20 = 1
+AND MFI < 40
+```
+
+Time-separated result for 2023–2026:
+
+```text
+Trades: 22
+Wins: 17
+Losses: 5
+Win Rate: 77.27%
+Profit Factor: 1.783
+Expectancy per trade: +0.29%
+Final Return: +6.49%
+Max Drawdown: -4.84%
+Average holding period: 2.59 candles
+Timeout exits: 0
+```
+
+Interpretation:
+
+```text
+Simpler rule
+Good win rate
+Higher drawdown than the Volume-Safe rule
+Useful candidate for future comparison
+```
+
+---
+
+# Realistic Entry Verification
+
+The strategy originally entered using the signal candle close.
+
+It was updated to use:
+
+```text
+Signal confirmed at candle close
+Entry at next candle open
+```
+
+A separate verification confirmed that the entry prices were actually different from the signal candle closing prices.
+
+Selected trade entry gaps were approximately between:
+
+```text
+-0.14%
+and
++0.30%
+```
+
+Average entry gaps:
+
+```text
+Balanced rule: approximately +0.0185%
+Strict rule: approximately -0.0009%
+Volume-Safe rule: approximately -0.0063%
+```
+
+The strategy results remained almost unchanged because most entry gaps were small compared with:
+
+```text
+TP: 1.00%
+SL: 1.50%
+```
+
+This confirms that the next-candle execution logic is active.
+
+---
+
+# Important Interpretation of the Current Results
+
+The current results are promising, but several limitations remain.
+
+## Small Sample Size
+
+The strict strategy produced only:
+
+```text
+16 trades during 2023–2026
+```
+
+Therefore:
+
+```text
+87.50% is the observed historical win rate
+not a guaranteed true future win rate
+```
+
+## Time-Separated but Not Fully Untouched
+
+The project reports results by year and future period.
+
+However, the full historical period was visible while the strategy was being discovered.
+
+Therefore, the current result is:
+
+```text
+Time-separated historical validation
+```
+
+It is not a completely untouched out-of-sample experiment.
+
+A clean future test requires:
+
+```text
+New candles collected after the strategy is frozen
+or
+Paper trading without modifying the strategy
+```
+
+## Current Trade Frequency Is Low
+
+The current rules do not produce one trade every 1 to 3 days.
+
+The strict rule is very selective.
+
+The desired future frequency should be reached through multiple strategies and assets.
+
+---
+
+# Immediate Next Step
+
+The next development task is:
+
+```text
+Execution Stress Test
+```
+
+The purpose is to determine whether the strategy remains profitable under worse execution conditions.
+
+## Planned Entry Delays
+
+```text
+0 candles
+1 candle
+2 candles
+```
+
+## Planned Total Trading Costs
+
+```text
+0.14%
+0.20%
+0.30%
+```
+
+## Planned Additional Adverse Entry Slippage
+
+```text
+0.00%
+0.05%
+0.10%
+```
+
+## Required Metrics
+
+```text
+Trades
+Wins
+Losses
+Win Rate
+Profit Factor
+Expectancy
+Final Return
+Max Drawdown
+Average holding period
+```
+
+## Minimum Acceptable Stress-Test Result
+
+```text
+Profit Factor > 1.20
+Expectancy > 0
+Final Return > 0
+Max Drawdown < 10%
+```
+
+If the rules survive this test, the next step is integration into the main strategy backtester.
+
+---
+
+# Main Development Roadmap
+
+## Phase 1: Validate the Current Liquidity Sweep Strategy
+
+Tasks:
+
+```text
+Complete the Execution Stress Test
+Test delayed entry
+Test higher costs
+Test adverse slippage
+Freeze the current rules
+Start paper trading
+Collect new unseen candles
+Compare paper-trading results with historical results
+```
+
+---
+
+## Phase 2: Position Management
+
+Add a complete trading state machine:
+
+```text
+FLAT
+→ BUY
+→ HOLD
+→ SELL
+→ FLAT
+```
+
+Requirements:
+
+```text
+Do not generate repeated BUY actions while already in a trade
+Allow only one active position per strategy and asset
+Record the real entry and exit
+Exit at TP
+Exit at SL
+Exit at timeout
+Support future indicator exits
+Support future trailing stops
+```
+
+Future exit methods:
+
+```text
+Fixed TP / SL
+Trailing stop
+Time-based exit
+Indicator-based exit
+Partial take profit
+Break-even stop
+ML-based exit probability
+```
+
+---
+
+## Phase 3: Build a Strategy Research Library
+
+The project should gradually test all important crypto strategy families.
+
+Each strategy must have its own research file or modular rule.
+
+### Trend-Following Strategies
+
+```text
+EMA trend alignment
+Moving-average crossover
+ADX trend strength
+Higher-high and higher-low structures
+Momentum continuation
+Trend pullbacks
+```
+
+### Breakout Strategies
+
+```text
+Resistance breakout
+Rolling-high breakout
+Range breakout
+Volatility breakout
+Breakout with volume confirmation
+Breakout and retest
+False-breakout avoidance
+```
+
+### Mean-Reversion Strategies
+
+```text
+RSI oversold reversal
+Bollinger Band reversal
+Z-Score reversion
+ATR deviation
+Distance-from-EMA reversion
+Extreme candle reversion
+```
+
+### Liquidity Strategies
+
+```text
+Liquidity Sweep Low
+Liquidity Sweep High
+Stop-hunt reversal
+Sweep and reclaim
+Equal-high and equal-low liquidity
+Previous-day high and low sweeps
+Session liquidity sweeps
+```
+
+### Volume Strategies
+
+```text
+Volume spike
+Volume exhaustion
+Volume-price divergence
+OBV confirmation
+MFI confirmation
+Low-volume pullback
+Abnormal-volume avoidance
+```
+
+### Volatility Strategies
+
+```text
+ATR expansion
+Bollinger squeeze
+Volatility contraction
+Volatility expansion
+Post-expansion pullback
+Dynamic TP and SL based on ATR
+```
+
+### Market Structure Strategies
+
+```text
+Support and resistance
+Higher highs and higher lows
+Lower highs and lower lows
+Market structure breaks
+Change of character
+Trend reversal structures
+Range detection
+```
+
+### Candlestick and Chart Pattern Research
+
+```text
+Bullish engulfing
+Bearish engulfing
+Pin bars
+Hammer candles
+Shooting stars
+Inside bars
+Outside bars
+Double tops
+Double bottoms
+Triangles
+Flags
+Wedges
+Head and shoulders
+Inverse head and shoulders
+Channels
+Ranges
+```
+
+Chart patterns must be encoded objectively.
+
+They should not depend on subjective visual interpretation.
+
+---
+
+## Phase 4: Multi-Timeframe Research
+
+Future tests should include:
+
+```text
+15-minute entries with 1-hour context
+1-hour entries with 4-hour trend
+1-hour entries with daily market regime
+4-hour entries with daily trend
+```
+
+Example:
+
+```text
+The 1-hour chart generates the entry
+The 4-hour chart confirms the trend
+The daily chart determines the market regime
+```
+
+The system should test whether multi-timeframe confirmation improves:
+
+```text
+Win rate
+Profit Factor
+Drawdown
+Signal quality
+```
+
+---
+
+## Phase 5: Market Regime Detection
+
+The system should classify the market as:
+
+```text
+Bull trend
+Bear trend
+Sideways range
+High volatility
+Low volatility
+Risk-on
+Risk-off
+```
+
+Different strategies should be activated in different regimes.
+
+Example:
+
+```text
+Trend strategy in trending markets
+Mean reversion in sideways markets
+Liquidity sweep strategy during volatile reversals
+Breakout strategy after volatility contraction
+```
+
+---
+
+## Phase 6: Test More Crypto Assets
+
+Future assets:
+
+```text
+BTC
+ETH
+SOL
+BNB
+XRP
+DOGE
+LINK
+AVAX
+TRB
+Other liquid altcoins
+```
+
+Each rule should be classified as:
+
+```text
+Asset-specific
+Sector-specific
+General crypto strategy
+```
+
+The same strategy should not automatically use the same TP, SL, or Horizon on all assets.
+
+---
+
+## Phase 7: Add Crypto-Native Data
+
+Future data sources:
+
+```text
+Funding rates
+Open interest
+Liquidation data
+Long / short ratio
+Futures basis
+Order book imbalance
+Bid and ask depth
+Exchange inflows
+Exchange outflows
+Whale activity
+On-chain activity
+Stablecoin flows
+News sentiment
+Social sentiment
+```
+
+These features should be added gradually and tested independently.
+
+---
+
+## Phase 8: Strategy Ranking Engine
+
+The future strategy engine should rank every strategy using:
+
+```text
+Win Rate
+Profit Factor
+Expectancy
+Final Return
+Maximum Drawdown
+Number of Trades
+Average Holding Time
+Yearly Stability
+Monthly Stability
+Robustness
+Execution Stress Performance
+Out-of-Sample Performance
+Paper-Trading Performance
+```
+
+The ranking engine should penalize:
+
+```text
+Very small trade samples
+High drawdown
+Unstable yearly performance
+Overfitted parameters
+Strategies that only work in one market regime
+Strategies that require perfect execution
+```
+
+---
+
+## Phase 9: Gradual Strategy Integration
+
+Validated strategies should be added one by one.
+
+The system should not combine all strategies immediately.
+
+Integration process:
+
+```text
+Strategy A validated
+→ Add Strategy A
+
+Strategy B validated
+→ Compare with Strategy A
+
+Strategy C validated
+→ Check overlap and correlation
+
+Combine only complementary strategies
+```
+
+The combined system should avoid:
+
+```text
+Opening the same trade from several identical strategies
+Taking several highly correlated positions
+Duplicating risk
+Increasing exposure unintentionally
+```
+
+---
+
+## Phase 10: Machine Learning Integration
+
+After several rule-based strategies are validated, ML can be used to improve decision-making.
+
+Possible architecture:
+
+```text
+Rule engine generates candidates
+→ ML model ranks candidates
+→ Risk engine checks exposure
+→ Position manager opens or rejects trade
+```
+
+Possible ML tasks:
+
+```text
+Predict trade success probability
+Rank trade candidates
+Detect market regime
+Predict expected return
+Predict expected drawdown
+Decide whether to skip a rule signal
+Select the best strategy for the current market
+Select dynamic TP and SL
+Predict exit quality
+```
+
+Future model comparisons:
+
+```text
+LightGBM
+CatBoost
+XGBoost
+Random Forest
+Logistic Regression
+Neural Networks
+LSTM
+Temporal Convolution
+Transformers
+```
+
+More complex models should only be used if they outperform simpler models in time-based validation.
+
+---
+
+## Phase 11: Risk Management
+
+Future risk management should include:
+
+```text
+Fixed percentage risk per trade
+Volatility-based position sizing
+Maximum daily loss
+Maximum weekly loss
+Maximum drawdown limit
+Maximum open positions
+Maximum exposure per asset
+Maximum correlated exposure
+Loss-streak protection
+Automatic trading pause
+Capital protection mode
+```
+
+The system should optimize:
+
+```text
+Survival first
+Consistency second
+Growth third
+```
+
+---
+
+## Phase 12: Paper Trading and Live Monitoring
+
+Before real trading:
+
+```text
+Freeze strategy rules
+Run paper trading
+Collect live signals
+Record expected entries
+Record actual executable prices
+Measure real slippage
+Measure missed trades
+Compare live results with historical results
+```
+
+Minimum paper-trading period should include:
+
+```text
+Different volatility conditions
+Bullish periods
+Bearish periods
+Sideways periods
+A meaningful number of trades
+```
+
+Only after successful paper trading should live execution be considered.
+
+---
+
+## Phase 13: Live System Development
+
+Possible future components:
+
+```text
+Exchange API connection
+Real-time candle updates
+Signal scheduler
+Position database
+Telegram alerts
+Dashboard
+TradingView integration
+Order execution
+Stop and target monitoring
+Error handling
+API reconnect logic
+Audit logs
+Emergency stop
+```
+
+Live trading development must come after validation, not before it.
+
+---
+
+# Reporting Roadmap
+
+Future reports should include:
+
+```text
+Equity curves
 Yearly performance
 Monthly performance
-Equity curve
-```
-
-Output files:
-
-```text
-reports/analyzed_trades.csv
-reports/yearly_performance.csv
-reports/monthly_performance.csv
-reports/equity_curve.png
-```
-
----
-
-### `main.py`
-
-Runs the full pipeline:
-
-```text
-1. Download market data
-2. Build features
-3. Build labels
-4. Train model
-5. Run backtest
-6. Evaluate results
-```
-
-Run it with:
-
-```powershell
-python main.py
+Weekly performance
+Strategy comparison
+Asset comparison
+Timeframe comparison
+Entry-delay comparison
+Cost sensitivity
+Drawdown periods
+Profit distribution
+Loss distribution
+Holding-time distribution
+Best trades
+Worst trades
+Missed signals
+Strategy correlations
+Portfolio exposure
 ```
 
 ---
 
-## Installation
+# Current Priority Order
 
-Create and activate a virtual environment:
+The project should continue in this exact order:
+
+```text
+1. Execution Stress Test
+2. Main backtest integration
+3. BUY / HOLD / SELL state management
+4. Paper-trading preparation
+5. Test additional strategy families
+6. Test additional assets
+7. Test additional timeframes
+8. Build strategy-ranking engine
+9. Combine validated strategies gradually
+10. Integrate machine learning
+11. Add advanced risk management
+12. Build alerts and live monitoring
+13. Consider live execution only after validation
+```
+
+---
+
+# Installation
+
+Create the virtual environment:
 
 ```powershell
 python -m venv venv
+```
+
+Activate it:
+
+```powershell
 venv\Scripts\activate
 ```
 
-Install requirements:
+Install dependencies:
 
 ```powershell
 pip install -r requirements.txt
@@ -593,254 +1567,256 @@ pip install -r requirements.txt
 
 ---
 
-## Requirements
+# How to Run
 
-The project currently uses:
-
-```text
-pandas
-numpy
-ccxt
-scikit-learn
-lightgbm
-ta
-matplotlib
-joblib
-```
-
-Example `requirements.txt`:
-
-```text
-pandas
-numpy
-ccxt
-scikit-learn
-lightgbm
-ta
-matplotlib
-joblib
-```
-
----
-
-## How to Run the Full Pipeline
+## Full Original ML Pipeline
 
 ```powershell
 python main.py
 ```
 
----
-
-## How to Run Parameter Sweep
+## Build Features
 
 ```powershell
-python -m src.parameter_sweep
+python -m src.feature_engineering
 ```
 
-The parameter sweep with costs saves results to:
-
-```text
-reports/parameter_sweep_results_with_costs.csv
-```
-
----
-
-## How to Analyze Trades
+## Build Labels
 
 ```powershell
-python -m src.analyze_trades
+python -m src.labeling
 ```
 
-This creates:
+## Run Indicator Research
 
-```text
-reports/equity_curve.png
-reports/analyzed_trades.csv
-reports/yearly_performance.csv
-reports/monthly_performance.csv
+```powershell
+python -m src.indicator_research
+```
+
+## Run Target Matrix Research
+
+```powershell
+python -m src.target_matrix_research
+```
+
+## Run Base Filter Research
+
+```powershell
+python -m src.base_filter_research
+```
+
+## Run Rule Time Report
+
+```powershell
+python -m src.rule_time_report
+```
+
+## Run Robustness Test
+
+```powershell
+python -m src.rule_robustness_test
+```
+
+## Run Current Time-Based Test
+
+```powershell
+python -m src.walk_forward_rule_test
 ```
 
 ---
 
-## Current Research Findings
-
-### Early setups failed after validation
-
-The initial setups such as:
+# Suggested Prompt for the Next AI Assistant
 
 ```text
-TP = +1%
-SL = -0.5%
-Horizon = 24
-```
+I am continuing an existing Python crypto quant trading research project.
 
-and:
+GitHub repository:
+https://github.com/zayed70010/trb-ai-quant-trading
 
-```text
-TP = +1.5%
-SL = -0.75%
-Horizon = 24
-```
+Do not restart the project and do not rename the existing files without a strong reason.
 
-looked promising on validation but failed on test.
+The current main asset is TRB/USDT on the 1-hour timeframe.
 
-This showed that the model was overfitting to validation periods.
+BTC and ETH are currently used as market-context features.
 
----
+The processed dataset currently contains:
+50,489 rows
+84 features
+Period: 2020-09-06 to 2026-06-12
 
-### Costs changed the results significantly
+The project includes:
+data collection
+feature engineering
+trade labeling
+LightGBM training
+backtesting
+evaluation
+threshold optimization
+parameter sweep
+Optuna experiments
+indicator research
+target matrix research
+rule filter research
+time reports
+robustness testing
+time-based rule testing
 
-Before fees and slippage, some setups looked profitable.
+Important corrections already completed:
 
-After adding round-trip cost of approximately:
+1. Raw market data is sorted chronologically.
+2. Duplicate timestamps are removed.
+3. Required OHLCV columns are validated.
+4. label indexing was fixed.
+5. entry_bar_index is preserved.
+6. label_exit_index uses the original candle index.
+7. label_exit_bars stores the real holding duration.
+8. Research scripts use the corrected original indexes.
+9. The current realistic rule simulation confirms the signal at candle close.
+10. Entry happens at the next candle open.
+11. TP and SL are checked from the entry candle.
+12. Costs and slippage are included.
+13. Overlapping positions are prevented.
+14. TP and SL in the same candle are treated conservatively as a loss.
+15. Timeout exits are included.
 
-```text
-0.14%
-```
+Current rule settings:
+TP = 1.00%
+SL = 1.50%
+Horizon = 72 candles
+Round-trip cost = approximately 0.14%
 
-most setups became unprofitable.
+Current rules:
 
-This proves that trading costs are very important, especially when stop loss and take profit levels are small.
+Strict:
+MACD > MACD Signal
+AND liquidity_sweep_low_20 = 1
+AND MFI < 40
+AND BB Position < 0.35
 
----
+Time-separated result for 2023–2026:
+16 trades
+14 wins
+2 losses
+87.50% win rate
+3.671 Profit Factor
++0.55% expectancy per trade
++9.07% final return
+-1.64% max drawdown
 
-### Current best candidate after costs
-
-Best candidate after costs:
-
-```text
-TP = +3%
-SL = -1.5%
-Horizon = 48
-Threshold = 0.503621
-```
+Volume Safe:
+MACD > MACD Signal
+AND liquidity_sweep_low_20 = 1
+AND BB Position < 0.35
+AND volume_zscore_50 <= 1
 
 Result:
+23 trades
+18 wins
+5 losses
+78.26% win rate
+1.888 Profit Factor
++0.32% expectancy
++7.41% return
+-3.25% max drawdown
 
-```text
-Test Profit Factor: about 1.212
-Test Final Return: about +19.78%
-Test Trades: 100
-Test Max Drawdown: about -23.85%
-```
+Balanced:
+MACD > MACD Signal
+AND liquidity_sweep_low_20 = 1
+AND MFI < 40
 
-This is promising but not enough for production.
+Result:
+22 trades
+17 wins
+5 losses
+77.27% win rate
+1.783 Profit Factor
++0.29% expectancy
++6.49% return
+-4.84% max drawdown
 
----
+The current results are promising, but the sample is small.
 
-## Known Weaknesses
+The 2023–2026 period is time-separated but was visible during strategy discovery, so it is not a completely untouched out-of-sample test.
 
-Current weaknesses:
+Do not claim that the observed win rates are guaranteed.
 
-```text
-Model ROC AUC is close to random.
-Results may depend on specific market regimes.
-The number of trades for the best setup is small.
-Validation performance is not always consistent with test performance.
-No walk-forward retraining yet.
-No funding rate data yet.
-No open interest data yet.
-No liquidation data yet.
-No order book imbalance data yet.
-No Telegram alert system yet.
-No live trading engine yet.
-No TradingView integration yet.
-```
+The full long-term objective is:
 
----
+Build a modular system that tests many strategies, chart patterns, indicators, assets, timeframes, and market regimes.
 
-## Next Development Steps
+Test each strategy separately.
 
-Recommended next steps:
+Reject unstable strategies.
 
-```text
-1. Fix config to use TP=3%, SL=1.5%, Horizon=48, Threshold=0.503621.
-2. Run main.py.
-3. Run analyze_trades.py.
-4. Inspect equity_curve.png.
-5. Check if the profit is distributed across time or concentrated in a short period.
-6. Add walk-forward validation.
-7. Add feature importance analysis.
-8. Test CatBoost and XGBoost.
-9. Add funding rate and open interest.
-10. Add market regime filters.
-11. Only after stronger validation, build Telegram alerts and live signal mode.
-```
+Gradually combine only strategies that pass robustness, execution stress, time-based validation, and paper trading.
 
----
+The desired future frequency is approximately one qualified trade every 1 to 3 days.
 
-## Suggested Prompt for Future AI Assistant
+This frequency should be achieved by combining multiple validated strategies, coins, and timeframes—not by weakening one strategy.
 
-Use this prompt if continuing the project with another AI assistant:
+The immediate next task is:
 
-```text
-I am working on a Python AI Quant Trading System for TRB/USDT.
+Create an Execution Stress Test for the three current rules.
 
-The project is located in a folder named trading.
+Test:
 
-The current structure is:
+Entry delays:
+0 candles
+1 candle
+2 candles
 
-src/config.py
-src/data_collector.py
-src/feature_engineering.py
-src/labeling.py
-src/train_model.py
-src/backtest.py
-src/evaluate.py
-src/threshold_optimizer.py
-src/threshold_validator.py
-src/parameter_sweep.py
-src/analyze_trades.py
-main.py
-requirements.txt
+Total costs:
+0.14%
+0.20%
+0.30%
 
-The system uses 1h candles.
-The main traded symbol is TRB/USDT.
-BTC/USDT and ETH/USDT are used only as market context features.
+Additional adverse entry slippage:
+0.00%
+0.05%
+0.10%
 
-The current best candidate setup after fees and slippage is:
-TP = 0.03
-SL = 0.015
-Horizon = 48
-Threshold = 0.503621
+Report:
+Trades
+Wins
+Losses
+Win Rate
+Profit Factor
+Expectancy
+Final Return
+Max Drawdown
+Average holding bars
 
-Trading cost assumptions:
-FEE_RATE_PER_SIDE = 0.0005
-SLIPPAGE_PER_SIDE = 0.0002
+Minimum acceptable result:
+Profit Factor > 1.20
+Expectancy > 0
+Final Return > 0
+Max Drawdown < 10%
 
-The model is LightGBM.
-The system creates labels based on whether TP or SL is hit first within the horizon.
-The project has already implemented:
-historical data download, feature engineering, labeling, training, backtesting, evaluation, threshold validation, parameter sweep with costs, and trade analysis.
+After the Execution Stress Test, the next phase is to integrate the validated rules into the main backtest using:
 
-Do not start from scratch.
-Continue from the existing architecture and file names.
-The next priority is:
-1. Analyze the current best setup.
-2. Add walk-forward validation.
-3. Add feature importance.
-4. Add CatBoost and XGBoost comparison.
-5. Add funding rate and open interest features.
-6. Improve robustness before building Telegram or TradingView integration.
+FLAT → BUY → HOLD → SELL
 ```
 
 ---
 
-## GitHub Notes
+# GitHub Notes
 
-Do not commit generated files such as:
+Do not commit:
 
 ```text
 venv/
 .venv/
+__pycache__/
+*.pyc
 data/raw/
 data/processed/
 models/
-reports/*.csv
-reports/*.png
+.env
+.DS_Store
+.vscode/
 ```
 
-Only commit source code and documentation.
+Generated reports may be ignored if they become large.
 
 Recommended `.gitignore`:
 
@@ -854,445 +1830,33 @@ data/raw/
 data/processed/
 
 models/
-reports/*.csv
-reports/*.png
 
 .env
 .DS_Store
 .vscode/
 ```
-## Latest Project Update: Liquidity Sweep Strategy Research
-
-This update documents the latest research phase added to the TRB AI Quant Trading System.
-
-The project is no longer only a basic machine learning backtest.
-It now includes a rule-based research layer designed to discover, test, and validate high-probability crypto trading setups before integrating them into the main trading model.
-
-The main idea of this update was to search for a stronger entry condition instead of relying only on model predictions or random indicator signals.
 
 ---
 
-## What Was Added
+# Final Note
 
-The following new research files were added:
+The project has discovered a promising liquidity-sweep reversal strategy family.
 
-```text
-src/indicator_research.py
-src/target_matrix_research.py
-src/base_filter_research.py
-src/rule_time_report.py
-src/rule_robustness_test.py
-```
-
-New research reports were also generated inside the `reports/` folder.
-
----
-
-## Research Goal
-
-The goal of this phase was not to create many trades every day.
-
-The goal was to find a higher-quality entry rule that can wait for strong conditions, even if it only gives a trade every few days or less.
-
-The strategy focuses on short-term rebound opportunities after liquidity sweeps.
-
-Current main test setup:
+The current rules survived:
 
 ```text
-Take Profit: 1.0%
-Stop Loss: 1.5%
-Horizon: 72 candles
-Round-trip trading cost: approximately 0.14%
+Indicator testing
+Filter testing
+TP / SL / Horizon robustness testing
+Trade-index correction
+No-overlap simulation
+Trading-cost simulation
+Time-based reporting
+Next-candle-open execution
 ```
 
-The trading cost includes estimated fees and slippage.
+The next task is not to add more indicators immediately.
 
----
+The next task is to verify that the current strategy survives delayed execution, higher costs, and adverse slippage.
 
-## Strategy Idea Discovered
-
-The strongest discovered idea is based on this market behavior:
-
-```text
-Price sweeps liquidity below a recent low
-+ MACD starts turning bullish
-+ MFI shows the market was under pressure
-+ price is still low inside the Bollinger Band range
-= possible short-term rebound setup
-```
-
-In simple form:
-
-```text
-Liquidity Sweep Low
-+ Bullish MACD
-+ Low MFI
-+ Low Bollinger Band Position
-= Potential short-term bounce
-```
-
----
-
-## Main Rules Tested
-
-### 1. Strict Rule
-
-```text
-strict_macd_sweep_mfi_bb
-```
-
-Condition:
-
-```text
-MACD > MACD Signal
-AND liquidity_sweep_low_20 = 1
-AND MFI < 40
-AND BB Position < 0.35
-```
-
-This rule gives fewer trades, but the quality is higher.
-
-Robustness summary:
-
-```text
-Tested setups: 27
-Profitable setups: 27
-Average win rate: 87.22%
-Average profit factor: 3.850
-Average final return: 11.52%
-Average trades: 20
-Profitable ratio: 100%
-```
-
----
-
-### 2. Balanced Rule
-
-```text
-balanced_macd_sweep_mfi
-```
-
-Condition:
-
-```text
-MACD > MACD Signal
-AND liquidity_sweep_low_20 = 1
-AND MFI < 40
-```
-
-This rule is less strict, so it gives more trades.
-
-Robustness summary:
-
-```text
-Tested setups: 27
-Profitable setups: 27
-Average win rate: 73.48%
-Average profit factor: 1.485
-Average final return: 6.44%
-Average trades: 31
-Profitable ratio: 100%
-```
-
----
-
-### 3. Volume-Safe Rule
-
-```text
-volume_safe_macd_sweep_bb
-```
-
-Condition:
-
-```text
-MACD > MACD Signal
-AND liquidity_sweep_low_20 = 1
-AND BB Position < 0.35
-AND volume_zscore_50 <= 1.0
-```
-
-This rule tries to avoid abnormal volume spikes.
-
-Robustness summary:
-
-```text
-Tested setups: 27
-Profitable setups: 26
-Average win rate: 72.74%
-Average profit factor: 1.432
-Average final return: 5.73%
-Average trades: 30.41
-Profitable ratio: 96.30%
-```
-
----
-
-## Robustness Test
-
-A robustness test was added to make sure the strategy does not only work on one exact TP/SL/Horizon setting.
-
-The following values were tested:
-
-```text
-Take Profit: 0.8%, 1.0%, 1.2%
-Stop Loss: 1.2%, 1.5%, 1.8%
-Horizon: 48, 72, 96
-```
-
-This produced 27 tested setups for each rule.
-
-The result showed that the discovered rules stayed profitable across different target, stop loss, and horizon settings.
-
-This is important because it reduces the chance that the rule is only overfitted to one exact parameter combination.
-
----
-
-## Time Distribution Test
-
-A time report was also added to check whether the winning trades appeared only in one short period or across multiple years.
-
-The discovered rules produced trades across different years from 2020 to 2026.
-
-This is a positive sign because the pattern was not limited to one isolated month.
-
-However, the number of trades is still limited, so more validation is required before using the strategy in live trading.
-
----
-
-## Current Status
-
-The project currently has one promising rule-based strategy family:
-
-```text
-Liquidity Sweep Reversal Strategy
-```
-
-The current strategy is promising, but it is still a research result.
-
-It should not be considered ready for live trading yet.
-
-The next major step is to test it using out-of-sample and walk-forward validation.
-
----
-
-## Important Notes
-
-The current strategy is not designed to open a trade every day.
-
-It is designed to wait for stronger setups.
-
-That means the system may produce fewer trades, but each trade should have better conditions.
-
-The current research direction is:
-
-```text
-Quality of entries first
-Number of trades second
-```
-
----
-
-## Next Steps
-
-The next planned steps are:
-
-1. Add walk-forward testing.
-2. Split the data into research and future test periods.
-3. Test the discovered rules year by year.
-4. Add the best rule into the main backtesting engine.
-5. Add real position management.
-6. Prevent repeated buy signals while already in a trade.
-7. Add BUY / HOLD / SELL logic.
-8. Compare rule-based entries with machine learning model entries.
-9. Use the rule as a filter or feature for the ML model.
-10. Build a combined ML + rule-based strategy.
-
----
-
-## Future Roadmap
-
-Future improvements planned for this project:
-
-### 1. Test More Strategy Families
-
-The current project tested mainly a liquidity sweep reversal idea.
-
-Future versions should test more crypto strategy types, such as:
-
-```text
-Trend Following
-Breakout Trading
-Mean Reversion
-Advanced Liquidity Sweep Strategies
-Volume Spike Strategies
-Volatility Expansion Strategies
-Pullback Continuation Strategies
-BTC/ETH Market Regime Filters
-Multi-Timeframe Confirmation
-Funding Rate Strategies
-Order Book Strategies
-News and Sentiment Strategies
-On-chain Data Strategies
-```
-
-The plan is to test these strategies one by one and add only the strategies that pass robustness and out-of-sample testing.
-
----
-
-### 2. Test More Charts and Assets
-
-The current research is focused on TRB.
-
-Future research should test the same system on more crypto assets, such as:
-
-```text
-BTC
-ETH
-SOL
-BNB
-XRP
-DOGE
-LINK
-AVAX
-Other high-volume altcoins
-```
-
-The goal is to understand whether the discovered logic works only on TRB or can be generalized to other crypto markets.
-
----
-
-### 3. Multi-Timeframe Analysis
-
-The current system mainly works on one timeframe.
-
-Future improvements should test multi-timeframe confirmation, for example:
-
-```text
-1H entry with 4H trend confirmation
-1H entry with daily market regime
-Avoid long entries during strong higher-timeframe downtrends
-Only enter when short-term reversal agrees with larger market structure
-```
-
----
-
-### 4. Position Management
-
-The current research focuses mainly on entry quality.
-
-Future versions should include a complete position management system:
-
-```text
-FLAT → BUY → HOLD → SELL
-```
-
-The system should not keep opening new buy trades while already inside a trade.
-
-Future exit methods to test:
-
-```text
-Fixed TP/SL
-Trailing stop
-Time-based exit
-Indicator-based exit
-ML-based exit probability
-Partial take profit
-```
-
----
-
-### 5. Walk-Forward Testing
-
-The next major validation step is walk-forward testing.
-
-Example structure:
-
-```text
-Research period: 2020–2022
-Validation period: 2023
-Test period: 2024
-Forward test period: 2025–2026
-```
-
-The goal is to verify that the strategy still works on future data after being discovered on past data.
-
----
-
-### 6. Strategy Ranking Engine
-
-Future versions should include a system that compares strategies using:
-
-```text
-Win rate
-Profit factor
-Expectancy
-Max drawdown
-Final return
-Number of trades
-Stability by year
-Robustness across TP/SL/Horizon
-Out-of-sample performance
-```
-
-The system should not choose a strategy only because it has the highest win rate.
-
-It should prefer strategies that are stable, realistic, and survive multiple tests.
-
----
-
-### 7. Machine Learning Integration
-
-After testing rule-based strategies, the best rules can be integrated into the machine learning pipeline.
-
-Possible integration methods:
-
-```text
-Add rule signals as model features
-Use rule confirmation as an entry filter
-Train the model only on high-quality rule candidates
-Use ML to rank rule-based signals
-Use ML to decide whether to take or skip a rule-based trade
-```
-
----
-
-### 8. Risk Management
-
-Future versions should include stronger risk management:
-
-```text
-Fixed risk per trade
-Maximum daily loss
-Maximum weekly loss
-Stop trading after loss streak
-Position sizing based on volatility
-Maximum open positions
-Capital protection rules
-```
-
----
-
-### 9. Reporting Improvements
-
-Future reports should include:
-
-```text
-Equity curve charts
-Monthly performance tables
-Yearly performance tables
-Trade distribution charts
-Best and worst trades
-Entry condition explanations
-Strategy comparison dashboard
-Out-of-sample comparison
-```
-
----
-
-## Final Note
-
-The current results are promising, but they are still historical research results.
-
-They should not be treated as guaranteed live trading performance.
-
-The next important step is out-of-sample validation and walk-forward testing before considering any live or paper trading usage.
+After that, the project can begin integrating the strategy into a full position-management system and gradually expand toward the complete multi-strategy crypto research objective.
