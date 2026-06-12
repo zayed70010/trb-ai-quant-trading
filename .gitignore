@@ -1,0 +1,15 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+data/raw/
+data/processed/
+
+models/
+reports/*.csv
+reports/*.png
+
+.env
+.DS_Store
+.vscode/

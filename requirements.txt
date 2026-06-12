@@ -1,0 +1,8 @@
+pandas
+numpy
+ccxt
+scikit-learn
+lightgbm
+ta
+matplotlib
+joblib
