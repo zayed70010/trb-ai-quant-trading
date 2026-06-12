@@ -861,3 +861,438 @@ reports/*.png
 .DS_Store
 .vscode/
 ```
+## Latest Project Update: Liquidity Sweep Strategy Research
+
+This update documents the latest research phase added to the TRB AI Quant Trading System.
+
+The project is no longer only a basic machine learning backtest.
+It now includes a rule-based research layer designed to discover, test, and validate high-probability crypto trading setups before integrating them into the main trading model.
+
+The main idea of this update was to search for a stronger entry condition instead of relying only on model predictions or random indicator signals.
+
+---
+
+## What Was Added
+
+The following new research files were added:
+
+```text
+src/indicator_research.py
+src/target_matrix_research.py
+src/base_filter_research.py
+src/rule_time_report.py
+src/rule_robustness_test.py
+```
+
+New research reports were also generated inside the `reports/` folder.
+
+---
+
+## Research Goal
+
+The goal of this phase was not to create many trades every day.
+
+The goal was to find a higher-quality entry rule that can wait for strong conditions, even if it only gives a trade every few days or less.
+
+The strategy focuses on short-term rebound opportunities after liquidity sweeps.
+
+Current main test setup:
+
+```text
+Take Profit: 1.0%
+Stop Loss: 1.5%
+Horizon: 72 candles
+Round-trip trading cost: approximately 0.14%
+```
+
+The trading cost includes estimated fees and slippage.
+
+---
+
+## Strategy Idea Discovered
+
+The strongest discovered idea is based on this market behavior:
+
+```text
+Price sweeps liquidity below a recent low
++ MACD starts turning bullish
++ MFI shows the market was under pressure
++ price is still low inside the Bollinger Band range
+= possible short-term rebound setup
+```
+
+In simple form:
+
+```text
+Liquidity Sweep Low
++ Bullish MACD
++ Low MFI
++ Low Bollinger Band Position
+= Potential short-term bounce
+```
+
+---
+
+## Main Rules Tested
+
+### 1. Strict Rule
+
+```text
+strict_macd_sweep_mfi_bb
+```
+
+Condition:
+
+```text
+MACD > MACD Signal
+AND liquidity_sweep_low_20 = 1
+AND MFI < 40
+AND BB Position < 0.35
+```
+
+This rule gives fewer trades, but the quality is higher.
+
+Robustness summary:
+
+```text
+Tested setups: 27
+Profitable setups: 27
+Average win rate: 87.22%
+Average profit factor: 3.850
+Average final return: 11.52%
+Average trades: 20
+Profitable ratio: 100%
+```
+
+---
+
+### 2. Balanced Rule
+
+```text
+balanced_macd_sweep_mfi
+```
+
+Condition:
+
+```text
+MACD > MACD Signal
+AND liquidity_sweep_low_20 = 1
+AND MFI < 40
+```
+
+This rule is less strict, so it gives more trades.
+
+Robustness summary:
+
+```text
+Tested setups: 27
+Profitable setups: 27
+Average win rate: 73.48%
+Average profit factor: 1.485
+Average final return: 6.44%
+Average trades: 31
+Profitable ratio: 100%
+```
+
+---
+
+### 3. Volume-Safe Rule
+
+```text
+volume_safe_macd_sweep_bb
+```
+
+Condition:
+
+```text
+MACD > MACD Signal
+AND liquidity_sweep_low_20 = 1
+AND BB Position < 0.35
+AND volume_zscore_50 <= 1.0
+```
+
+This rule tries to avoid abnormal volume spikes.
+
+Robustness summary:
+
+```text
+Tested setups: 27
+Profitable setups: 26
+Average win rate: 72.74%
+Average profit factor: 1.432
+Average final return: 5.73%
+Average trades: 30.41
+Profitable ratio: 96.30%
+```
+
+---
+
+## Robustness Test
+
+A robustness test was added to make sure the strategy does not only work on one exact TP/SL/Horizon setting.
+
+The following values were tested:
+
+```text
+Take Profit: 0.8%, 1.0%, 1.2%
+Stop Loss: 1.2%, 1.5%, 1.8%
+Horizon: 48, 72, 96
+```
+
+This produced 27 tested setups for each rule.
+
+The result showed that the discovered rules stayed profitable across different target, stop loss, and horizon settings.
+
+This is important because it reduces the chance that the rule is only overfitted to one exact parameter combination.
+
+---
+
+## Time Distribution Test
+
+A time report was also added to check whether the winning trades appeared only in one short period or across multiple years.
+
+The discovered rules produced trades across different years from 2020 to 2026.
+
+This is a positive sign because the pattern was not limited to one isolated month.
+
+However, the number of trades is still limited, so more validation is required before using the strategy in live trading.
+
+---
+
+## Current Status
+
+The project currently has one promising rule-based strategy family:
+
+```text
+Liquidity Sweep Reversal Strategy
+```
+
+The current strategy is promising, but it is still a research result.
+
+It should not be considered ready for live trading yet.
+
+The next major step is to test it using out-of-sample and walk-forward validation.
+
+---
+
+## Important Notes
+
+The current strategy is not designed to open a trade every day.
+
+It is designed to wait for stronger setups.
+
+That means the system may produce fewer trades, but each trade should have better conditions.
+
+The current research direction is:
+
+```text
+Quality of entries first
+Number of trades second
+```
+
+---
+
+## Next Steps
+
+The next planned steps are:
+
+1. Add walk-forward testing.
+2. Split the data into research and future test periods.
+3. Test the discovered rules year by year.
+4. Add the best rule into the main backtesting engine.
+5. Add real position management.
+6. Prevent repeated buy signals while already in a trade.
+7. Add BUY / HOLD / SELL logic.
+8. Compare rule-based entries with machine learning model entries.
+9. Use the rule as a filter or feature for the ML model.
+10. Build a combined ML + rule-based strategy.
+
+---
+
+## Future Roadmap
+
+Future improvements planned for this project:
+
+### 1. Test More Strategy Families
+
+The current project tested mainly a liquidity sweep reversal idea.
+
+Future versions should test more crypto strategy types, such as:
+
+```text
+Trend Following
+Breakout Trading
+Mean Reversion
+Advanced Liquidity Sweep Strategies
+Volume Spike Strategies
+Volatility Expansion Strategies
+Pullback Continuation Strategies
+BTC/ETH Market Regime Filters
+Multi-Timeframe Confirmation
+Funding Rate Strategies
+Order Book Strategies
+News and Sentiment Strategies
+On-chain Data Strategies
+```
+
+The plan is to test these strategies one by one and add only the strategies that pass robustness and out-of-sample testing.
+
+---
+
+### 2. Test More Charts and Assets
+
+The current research is focused on TRB.
+
+Future research should test the same system on more crypto assets, such as:
+
+```text
+BTC
+ETH
+SOL
+BNB
+XRP
+DOGE
+LINK
+AVAX
+Other high-volume altcoins
+```
+
+The goal is to understand whether the discovered logic works only on TRB or can be generalized to other crypto markets.
+
+---
+
+### 3. Multi-Timeframe Analysis
+
+The current system mainly works on one timeframe.
+
+Future improvements should test multi-timeframe confirmation, for example:
+
+```text
+1H entry with 4H trend confirmation
+1H entry with daily market regime
+Avoid long entries during strong higher-timeframe downtrends
+Only enter when short-term reversal agrees with larger market structure
+```
+
+---
+
+### 4. Position Management
+
+The current research focuses mainly on entry quality.
+
+Future versions should include a complete position management system:
+
+```text
+FLAT → BUY → HOLD → SELL
+```
+
+The system should not keep opening new buy trades while already inside a trade.
+
+Future exit methods to test:
+
+```text
+Fixed TP/SL
+Trailing stop
+Time-based exit
+Indicator-based exit
+ML-based exit probability
+Partial take profit
+```
+
+---
+
+### 5. Walk-Forward Testing
+
+The next major validation step is walk-forward testing.
+
+Example structure:
+
+```text
+Research period: 2020–2022
+Validation period: 2023
+Test period: 2024
+Forward test period: 2025–2026
+```
+
+The goal is to verify that the strategy still works on future data after being discovered on past data.
+
+---
+
+### 6. Strategy Ranking Engine
+
+Future versions should include a system that compares strategies using:
+
+```text
+Win rate
+Profit factor
+Expectancy
+Max drawdown
+Final return
+Number of trades
+Stability by year
+Robustness across TP/SL/Horizon
+Out-of-sample performance
+```
+
+The system should not choose a strategy only because it has the highest win rate.
+
+It should prefer strategies that are stable, realistic, and survive multiple tests.
+
+---
+
+### 7. Machine Learning Integration
+
+After testing rule-based strategies, the best rules can be integrated into the machine learning pipeline.
+
+Possible integration methods:
+
+```text
+Add rule signals as model features
+Use rule confirmation as an entry filter
+Train the model only on high-quality rule candidates
+Use ML to rank rule-based signals
+Use ML to decide whether to take or skip a rule-based trade
+```
+
+---
+
+### 8. Risk Management
+
+Future versions should include stronger risk management:
+
+```text
+Fixed risk per trade
+Maximum daily loss
+Maximum weekly loss
+Stop trading after loss streak
+Position sizing based on volatility
+Maximum open positions
+Capital protection rules
+```
+
+---
+
+### 9. Reporting Improvements
+
+Future reports should include:
+
+```text
+Equity curve charts
+Monthly performance tables
+Yearly performance tables
+Trade distribution charts
+Best and worst trades
+Entry condition explanations
+Strategy comparison dashboard
+Out-of-sample comparison
+```
+
+---
+
+## Final Note
+
+The current results are promising, but they are still historical research results.
+
+They should not be treated as guaranteed live trading performance.
+
+The next important step is out-of-sample validation and walk-forward testing before considering any live or paper trading usage.
